@@ -1,0 +1,7 @@
+id = "example-rpc-plugin"
+name = "Example Go JSON-RPC Governance Plugin"
+version = "2.0.0"
+kind = "rpc"
+entry = "example-rpc-plugin"
+sha256 = "7629cfc1f67c70161f16ed2854d86f193cc896a0d121dca8c53d9533a8a0fb15"
+capabilities = ["governance-check"]

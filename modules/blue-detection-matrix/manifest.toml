@@ -1,0 +1,15 @@
+id = "blue-detection-matrix"
+name = "Blue Team Detection Coverage Matrix"
+category = "blue-team"
+phase = "detect"
+risk = "safe"
+dry_run = true
+description = "Maps identified posture gaps and CWEs to MITRE ATT&CK Mitigations (M1xxx), MITRE D3FEND techniques, and actionable Sigma detection rules."
+frameworks = ["MITRE-ATT&CK-Mitigations", "MITRE-D3FEND", "Sigma"]
+cwe = ["CWE-250", "CWE-269", "CWE-345", "CWE-798"]
+mitigations = ["M1013", "M1026", "M1027", "M1041", "M1051"]
+d3fend = ["D3-LAM", "D3-CH", "D3-SH", "D3-SCA", "D3-ET", "D3-NI"]
+sigma_rules = ["tf-sigma-secrets-001", "tf-sigma-k8s-002", "tf-sigma-cicd-003", "tf-sigma-cloud-004", "tf-sigma-webhook-005", "tf-sigma-bot-token-006", "tf-sigma-sast-007"]
+inputs = ["findings", "kb/"]
+outputs = ["coverage_report"]
+tests = ["unit", "e2e"]

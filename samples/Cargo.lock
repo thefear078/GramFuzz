@@ -1,0 +1,13 @@
+version = 3
+
+[[package]]
+name = "openssl"
+version = "0.10.45"
+
+[[package]]
+name = "tokio"
+version = "1.12.0"
+
+[[package]]
+name = "sqlx"
+version = "0.7.4"

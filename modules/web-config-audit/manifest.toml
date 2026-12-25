@@ -1,0 +1,15 @@
+id = "web-config-audit"
+name = "Web Server & Reverse Proxy Hardening"
+category = "web"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Audits Nginx, Apache, and reverse proxy configs for HSTS, CSP, X-Content-Type-Options, X-Frame-Options, weak TLS 1.0/1.1, server_tokens, and directory listing."
+frameworks = ["OWASP-A02", "OWASP-A05", "OWASP-ASVS-14.4", "RFC-8996"]
+cwe = ["CWE-200", "CWE-327", "CWE-548", "CWE-693"]
+mitigations = ["M1022", "M1041", "M1054"]
+d3fend = ["D3-SH", "D3-ET"]
+sigma_rules = ["tf-sigma-webhook-005"]
+inputs = ["nginx*.conf", "httpd.conf", ".htaccess"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]

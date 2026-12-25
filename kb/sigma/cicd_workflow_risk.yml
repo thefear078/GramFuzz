@@ -1,0 +1,22 @@
+title: Unsafe CI/CD Workflow Permission or Unpinned Action Change
+id: tf-sigma-cicd-003
+status: stable
+description: Detects CI/CD workflow modifications introducing write-all permissions, pull_request_target triggers, or disabled TLS verification.
+logsource:
+  category: cicd_audit
+  product: github
+detection:
+  selection:
+    module_id: cicd-hardening
+    rule_id:
+      - CICD-WRITE-ALL
+      - CICD-PR-TARGET
+      - CICD-EXPR-INJECTION
+      - CICD-TLS-DISABLED
+  condition: selection
+falsepositives:
+  - None expected in hardened production repositories
+level: high
+tags:
+  - defense.supply_chain
+  - attack.mitigation.m1013

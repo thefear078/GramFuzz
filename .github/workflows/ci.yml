@@ -2,103 +2,75 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  build-and-test:
+  rust-core:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy strict check
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Unit tests
+        run: cargo test --workspace
+      - name: Build release core
+        run: cargo build --release
+      - name: Build example WASM plugin
+        run: cargo build --manifest-path plugins/example-wasm-rule/Cargo.toml --target wasm32-unknown-unknown --release
 
-      - uses: actions/setup-go@v5
+  go-orchestrator:
+    runs-on: ubuntu-latest
+    needs: rust-core
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b # v5.4.0
         with:
-          go-version: "1.25.13"
-          cache: true
-
-      - name: Download dependencies
-        run: go mod download
-
-      - name: Vet
+          go-version: "1.23"
+      - name: Build core binary for cross-language Proto3 test
+        run: cargo build --release && mkdir -p bin && cp target/release/gramfuzz-core bin/
+      - name: Go vet
+        working-directory: orchestrator
         run: go vet ./...
-
-      - name: Build
-        run: go build -o gramfuzz ./cmd/gramfuzz
-
-      - name: Test
-        run: go test -short ./...
-
-      - name: Demo scan
-        run: ./gramfuzz scan --no-banner
-
-      - name: Upload Linux binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: gramfuzz-linux-amd64
-          path: gramfuzz
-          if-no-files-found: error
-
-  build-windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.25.13"
-          cache: true
-
-      - name: Download dependencies
-        run: go mod download
-
-      - name: Build
-        run: go build -o gramfuzz.exe ./cmd/gramfuzz
-
-      - name: Test
-        run: go test -short ./...
-
-      - name: Upload Windows binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: gramfuzz-windows-amd64
-          path: gramfuzz.exe
-          if-no-files-found: error
-
-  security:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.25.13"
-
-      - name: Run govulncheck
+      - name: Go tests with race detector
+        working-directory: orchestrator
+        run: go test -race -v -count=1 ./...
+      - name: Build orchestrator
+        working-directory: orchestrator
+        run: go build -o ../bin/gramfuzz ./cmd/gramfuzz
+      - name: Run E2E audit on samples
         run: |
-          go install golang.org/x/vuln/cmd/govulncheck@latest
-          govulncheck ./...
+          ./bin/gramfuzz modules
+          ./bin/gramfuzz kb
+          ./bin/gramfuzz scan samples --format all --out out/ci --audit-log out/ci/audit.jsonl
+          ./bin/gramfuzz audit-verify out/ci/audit.jsonl
 
-  python-modules:
+  cross-compile:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        goos: [linux, darwin, windows]
+        goarch: [amd64, arm64]
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b # v5.4.0
         with:
-          python-version: "3.12"
-
-      - name: Lint user-simulator
-        run: python -m py_compile modules/user-simulator/simulator.py
-
-      - name: Lint ai-analyzer
-        run: python -m py_compile modules/ai-analyzer/analyzer.py
-
-      - name: Dry-run user-simulator
-        run: python modules/user-simulator/simulator.py --bot demo --json
-
-      - name: Dry-run attack-runner
-        run: python modules/attack-runner/runner.py --bot demo --json
+          go-version: "1.23"
+      - name: Build ${{ matrix.goos }}/${{ matrix.goarch }}
+        working-directory: orchestrator
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CGO_ENABLED: "0"
+        run: |
+          ext=""
+          if [ "$GOOS" = "windows" ]; then ext=".exe"; fi
+          go build -trimpath -ldflags="-s -w" -o "../dist/gramfuzz-${GOOS}-${GOARCH}${ext}" ./cmd/gramfuzz

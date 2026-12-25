@@ -1,0 +1,9 @@
+id = "CUST-NO-UNENCRYPTED-ENDPOINT"
+title = "Plaintext internal HTTP endpoint detected in environment config"
+description = "Internal service endpoints should use TLS (https://) to enforce encryption in transit."
+severity = "medium"
+file_suffix = ".env"
+contains = "http://"
+not_contains = "localhost"
+cwe = ["CWE-319"]
+remediation = "Switch endpoint URL from http:// to https:// with valid TLS certificates."

@@ -1,0 +1,15 @@
+id = "bot-config-audit"
+name = "Bot & LLM Agent Configuration Auditor"
+category = "bots"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Audits Telegram, Discord, Slack, and LLM bot configs for webhook signature enforcement, debug mode, wildcard CORS/admin lists, empty webhook secrets, and unrestricted LLM tool execution."
+frameworks = ["OWASP-A05", "OWASP-A08", "OWASP-LLM08"]
+cwe = ["CWE-269", "CWE-284", "CWE-345", "CWE-489", "CWE-863", "CWE-942"]
+mitigations = ["M1026", "M1027", "M1030", "M1041", "M1054"]
+d3fend = ["D3-CH", "D3-ET", "D3-NI"]
+sigma_rules = ["tf-sigma-webhook-005", "tf-sigma-bot-token-006"]
+inputs = ["*.env", "*bot*.json", "*bot*.yaml", "*bot*.toml"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]

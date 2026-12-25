@@ -1,0 +1,11 @@
+[package]
+name = "tf-plugin"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+tf-crypto = { path = "../tf-crypto" }
+tf-model = { path = "../tf-model" }
+tf-protocol = { path = "../tf-protocol" }

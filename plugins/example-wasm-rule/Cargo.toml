@@ -1,0 +1,13 @@
+[package]
+name = "example-wasm-rule"
+version = "2.0.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"

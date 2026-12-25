@@ -1,0 +1,15 @@
+id = "passive-compliance"
+name = "Passive TLS, HTTP Headers & DNS Hygiene Auditor"
+category = "compliance"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Opt-in read-only auditor executed by the Go orchestrator checking TLS version/certificate expiry, HTTP security headers & cookie flags, and DNS SPF/DMARC/CAA records."
+frameworks = ["OWASP-ASVS-14.4", "RFC-8996", "RFC-7208", "RFC-7489"]
+cwe = ["CWE-295", "CWE-327", "CWE-614", "CWE-693", "CWE-1004"]
+mitigations = ["M1041", "M1054"]
+d3fend = ["D3-ET"]
+sigma_rules = []
+inputs = ["--url", "--domain"]
+outputs = ["findings"]
+tests = ["unit"]

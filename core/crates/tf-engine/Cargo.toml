@@ -1,0 +1,18 @@
+[package]
+name = "tf-engine"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "gramfuzz-core"
+path = "src/main.rs"
+
+[dependencies]
+tf-crypto = { path = "../tf-crypto" }
+tf-kb = { path = "../tf-kb" }
+tf-model = { path = "../tf-model" }
+tf-plugin = { path = "../tf-plugin" }
+tf-protocol = { path = "../tf-protocol" }
+tf-rules = { path = "../tf-rules" }

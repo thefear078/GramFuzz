@@ -1,0 +1,20 @@
+title: Cloud Storage Public Exposure or IMDSv1 Configuration
+id: tf-sigma-cloud-004
+status: stable
+description: Detects Terraform or cloud audit events enabling public S3 ACLs, 0.0.0.0/0 admin ingress, unencrypted storage, or IMDSv1.
+logsource:
+  category: cloud_audit
+  product: aws
+detection:
+  selection:
+    module_id: iac-terraform
+    severity:
+      - high
+      - critical
+  condition: selection
+falsepositives:
+  - Explicitly documented static public website buckets without sensitive data
+level: high
+tags:
+  - defense.cloud_hardening
+  - attack.mitigation.m1035

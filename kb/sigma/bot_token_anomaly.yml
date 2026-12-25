@@ -1,0 +1,24 @@
+title: Bot Configuration Weakening or Anomalous Token Exposure
+id: tf-sigma-bot-token-006
+status: stable
+description: Detects bot configurations enabling debug logging, wildcard admin lists, unrestricted LLM tool permissions, or exposed bot tokens.
+logsource:
+  category: application
+  product: gramfuzz
+detection:
+  selection:
+    module_id:
+      - bot-config-audit
+      - secrets-scanner
+    rule_id:
+      - SEC-TELEGRAM-TOKEN
+      - SEC-SLACK-TOKEN
+      - BOT-ADMIN-WILDCARD
+      - BOT-LLM-UNRESTRICTED-TOOLS
+  condition: selection
+falsepositives:
+  - Synthetic fixture repositories
+level: high
+tags:
+  - defense.bot_security
+  - attack.mitigation.m1026

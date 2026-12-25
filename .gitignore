@@ -1,72 +1,37 @@
-# Binaries
-/gramfuzz
-/gramfuzz.exe
+# Build artifacts & caches
+target/
+/bin/
+/out/
 /dist/
-/build/
-
-# Go
+/.gocache/
+/.gotmp/
 *.exe
-*.exe~
+*.wasm
 *.dll
 *.so
 *.dylib
-*.test
-*.out
-vendor/
-.gocache/
-.gotmp/
+*.o
+*.a
+*.rlib
 
-# Reports (generated)
-/reports/
-*.html
-!internal/reporter/*.go
+# Local runtime outputs
+audit.jsonl
+.gramfuzz-baseline.json
+report.html
+report.json
+report.md
+report.sarif.json
+sbom.cdx.json
 
-# Secrets & credentials — NEVER commit
-.env
-.env.*
-!.env.example
-*.session
-*.session-journal
-credentials.json
-secrets.yaml
-secrets.json
-bot_token*
-*api_hash*
-*api_id*
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.venv/
-venv/
-.envrc
-
-# Node
-node_modules/
-modules/web-inspector/dist/
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
-
-# OS
+# Editor / OS
 .DS_Store
 Thumbs.db
-desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
 
-# Local config (may contain targets)
-gramfuzz.json
-!configs/gramfuzz.json.example
-
-# Playwright
-modules/web-inspector/test-results/
-modules/web-inspector/playwright-report/
-
-# Logs
-*.log
-logs/
+# Real environment files (never commit real secrets; samples/ is explicitly allowed)
+.env
+!.env.example
+!samples/**

@@ -1,0 +1,7 @@
+id = "example-wasm-rule"
+name = "Example WASM Debug Marker Rule"
+version = "2.0.0"
+kind = "wasm"
+entry = "example_wasm_rule.wasm"
+sha256 = "36a999e1bac1c71f1b8e3baec3e85bb366ecd59e21ecdb84490f48644f930f3b"
+capabilities = ["line-check"]

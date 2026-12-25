@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "mitigations": [
+    {
+      "id": "M1013",
+      "name": "Application Developer Guidance",
+      "description": "Adopt secure coding guidelines, pinned dependencies, and static review gates.",
+      "cwes": ["CWE-78", "CWE-79", "CWE-94", "CWE-502", "CWE-1104", "CWE-1321"],
+      "modules": ["cicd-hardening", "sca-sbom-osv", "web-config-audit"]
+    },
+    {
+      "id": "M1022",
+      "name": "Restrict File and Directory Permissions",
+      "description": "Enforce least-privilege filesystem permissions and avoid world-readable configs.",
+      "cwes": ["CWE-548", "CWE-732"],
+      "modules": ["iac-terraform", "web-config-audit"]
+    },
+    {
+      "id": "M1026",
+      "name": "Privileged Account Management",
+      "description": "Restrict administrative permissions, RBAC cluster roles, IAM wildcards, and bot admin lists.",
+      "cwes": ["CWE-250", "CWE-269", "CWE-284", "CWE-863"],
+      "modules": ["iac-docker", "iac-kubernetes", "iac-terraform", "bot-config-audit", "cicd-hardening"]
+    },
+    {
+      "id": "M1027",
+      "name": "Password Policies & Secret Hygiene",
+      "description": "Eliminate hardcoded credentials and rotate tokens via managed secret stores.",
+      "cwes": ["CWE-312", "CWE-321", "CWE-524", "CWE-798"],
+      "modules": ["secrets-scanner", "iac-docker", "bot-config-audit"]
+    },
+    {
+      "id": "M1030",
+      "name": "Network Segmentation",
+      "description": "Isolate internal databases, container networks, and administrative interfaces.",
+      "cwes": ["CWE-284", "CWE-918", "CWE-942"],
+      "modules": ["iac-docker", "iac-terraform", "bot-config-audit"]
+    },
+    {
+      "id": "M1035",
+      "name": "Limit Access to Resource Over Network",
+      "description": "Restrict ingress CIDRs, bind services to loopback where appropriate, and disable hostNetwork.",
+      "cwes": ["CWE-284", "CWE-770"],
+      "modules": ["iac-terraform", "iac-kubernetes", "iac-docker"]
+    },
+    {
+      "id": "M1041",
+      "name": "Encrypt Sensitive Information",
+      "description": "Enforce TLS 1.2+, HSTS, certificate validation, and encryption at rest.",
+      "cwes": ["CWE-295", "CWE-311", "CWE-327", "CWE-345", "CWE-693"],
+      "modules": ["web-config-audit", "iac-terraform", "cicd-hardening", "bot-config-audit"]
+    },
+    {
+      "id": "M1051",
+      "name": "Update Software",
+      "description": "Remediate known vulnerable packages promptly using SBOM/SCA automation.",
+      "cwes": ["CWE-119", "CWE-190", "CWE-354", "CWE-362", "CWE-400", "CWE-476", "CWE-494", "CWE-835", "CWE-1333"],
+      "modules": ["sca-sbom-osv", "iac-docker", "cicd-hardening"]
+    },
+    {
+      "id": "M1054",
+      "name": "Software Configuration",
+      "description": "Disable debug flags, directory listings, server banners, and insecure metadata defaults.",
+      "cwes": ["CWE-200", "CWE-489", "CWE-532", "CWE-601", "CWE-693"],
+      "modules": ["web-config-audit", "bot-config-audit", "iac-terraform"]
+    }
+  ],
+  "d3fend": [
+    {
+      "id": "D3-CH",
+      "name": "Credential Hardening",
+      "description": "Remove plaintext secrets and enforce short-lived federated identity credentials.",
+      "cwes": ["CWE-312", "CWE-321", "CWE-798"],
+      "modules": ["secrets-scanner", "bot-config-audit"]
+    },
+    {
+      "id": "D3-SH",
+      "name": "System Hardening",
+      "description": "Drop container capabilities, run non-root workloads, and enforce read-only root filesystems.",
+      "cwes": ["CWE-250", "CWE-269", "CWE-489"],
+      "modules": ["iac-docker", "iac-kubernetes", "web-config-audit"]
+    },
+    {
+      "id": "D3-SCA",
+      "name": "Software Inventory & Dependency Analysis",
+      "description": "Maintain CycloneDX SBOMs and match package versions against OSV/GHSA advisories.",
+      "cwes": ["CWE-494", "CWE-1104", "CWE-400", "CWE-502"],
+      "modules": ["sca-sbom-osv", "cicd-hardening"]
+    },
+    {
+      "id": "D3-NI",
+      "name": "Network Isolation",
+      "description": "Enforce strict ingress/egress security groups, CORS allowlists, and IMDSv2.",
+      "cwes": ["CWE-284", "CWE-918", "CWE-942"],
+      "modules": ["iac-terraform", "iac-docker", "bot-config-audit"]
+    },
+    {
+      "id": "D3-ET",
+      "name": "Encrypted Transport Verification",
+      "description": "Validate TLS certificate chains, disable TLS 1.0/1.1, and verify webhook signatures.",
+      "cwes": ["CWE-295", "CWE-311", "CWE-327", "CWE-345"],
+      "modules": ["web-config-audit", "bot-config-audit", "cicd-hardening"]
+    },
+    {
+      "id": "D3-LAM",
+      "name": "Local Authorization & Access Monitoring",
+      "description": "Enforce RBAC least privilege and emit structured tamper-evident audit logs.",
+      "cwes": ["CWE-269", "CWE-863", "CWE-532"],
+      "modules": ["iac-kubernetes", "iac-terraform", "blue-detection-matrix"]
+    }
+  ]
+}

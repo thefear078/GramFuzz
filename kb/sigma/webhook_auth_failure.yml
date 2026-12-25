@@ -1,0 +1,21 @@
+title: Webhook Signature Verification Disabled or Failed Burst
+id: tf-sigma-webhook-005
+status: stable
+description: Alerts on configurations disabling webhook HMAC verification or repeated HTTP 401/403 signature mismatches on bot webhook endpoints.
+logsource:
+  category: webserver
+  product: nginx
+detection:
+  selection:
+    cs-uri-stem|contains: /webhook
+    sc-status:
+      - 401
+      - 403
+  timeframe: 5m
+  condition: selection | count() > 20
+falsepositives:
+  - Planned secret rotation cutover windows
+level: medium
+tags:
+  - defense.api_security
+  - attack.mitigation.m1041

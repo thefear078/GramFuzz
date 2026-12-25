@@ -1,0 +1,20 @@
+title: High-Risk Static Code Pattern Introduced in Repository
+id: tf-sigma-sast-007
+status: stable
+description: Alerts when CI SAST checks detect unsafe deserialization, disabled TLS verification, shell=True subprocess calls, dynamic eval/exec, or SQL string formatting in production source code.
+logsource:
+  category: vcs_audit
+  product: gramfuzz
+detection:
+  selection:
+    module_id: sast-code-patterns
+    severity:
+      - high
+      - critical
+  condition: selection
+falsepositives:
+  - Audited synthetic test fixtures explicitly excluded via .gramfuzzignore
+level: high
+tags:
+  - defense.secure_coding
+  - attack.mitigation.m1013

@@ -1,0 +1,15 @@
+id = "iac-docker"
+name = "Docker & Compose Hardening Auditor"
+category = "iac"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Audits Dockerfiles and docker-compose manifests for non-root USER, pinned tags, HEALTHCHECK, secrets in ENV/ARG, privileged mode, host networking, docker.sock mounts, and exposed DB ports."
+frameworks = ["CIS-Docker-4.1", "CIS-Docker-5.4", "CIS-Docker-5.31"]
+cwe = ["CWE-250", "CWE-494", "CWE-524", "CWE-1104"]
+mitigations = ["M1026", "M1027", "M1030", "M1051"]
+d3fend = ["D3-SH", "D3-NI"]
+sigma_rules = ["tf-sigma-k8s-002", "tf-sigma-secrets-001"]
+inputs = ["Dockerfile*", "docker-compose*.yml"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]
