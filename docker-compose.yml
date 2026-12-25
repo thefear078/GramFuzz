@@ -1,0 +1,15 @@
+services:
+  gramfuzz-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["serve", "--addr", "0.0.0.0:8088", "--report", "/data/report.json"]
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./out:/data:ro
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

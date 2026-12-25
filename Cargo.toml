@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "core/crates/tf-crypto",
+    "core/crates/tf-model",
+    "core/crates/tf-protocol",
+    "core/crates/tf-kb",
+    "core/crates/tf-rules",
+    "core/crates/tf-plugin",
+    "core/crates/tf-engine",
+]
+exclude = [
+    "plugins/example-wasm-rule",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+authors = ["thefear078"]
+license = "Apache-2.0"
+repository = "https://github.com/thefear078/GramFuzz"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

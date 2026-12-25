@@ -1,0 +1,11 @@
+services:
+  api:
+    image: python:3.12-slim
+    privileged: true
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+  cache:
+    image: redis:7.2
+    ports:
+      - "0.0.0.0:6379:6379"

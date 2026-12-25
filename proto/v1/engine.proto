@@ -1,0 +1,167 @@
+syntax = "proto3";
+
+package gramfuzz.engine.v1;
+
+option go_package = "github.com/thefear078/GramFuzz/orchestrator/internal/proto/v1;protov1";
+
+// HandshakeRequest negotiates protocol version and runtime capabilities
+// between the Go orchestrator and the Rust core engine.
+message HandshakeRequest {
+  string client_name = 1;
+  string protocol_version = 2;
+}
+
+message HandshakeResponse {
+  string server_name = 1;
+  string engine_version = 2;
+  string protocol_version = 3;
+  bool compatible = 4;
+  repeated string capabilities = 5;
+}
+
+enum Severity {
+  SEVERITY_UNSPECIFIED = 0;
+  SEVERITY_INFO = 1;
+  SEVERITY_LOW = 2;
+  SEVERITY_MEDIUM = 3;
+  SEVERITY_HIGH = 4;
+  SEVERITY_CRITICAL = 5;
+}
+
+message Remediation {
+  string summary = 1;
+  string fix_example = 2;
+  repeated string references = 3;
+}
+
+message DefenseMapping {
+  repeated string cwe = 1;
+  repeated string cve_refs = 2;
+  repeated string framework_refs = 3;
+  repeated string mitigation_refs = 4;
+  repeated string d3fend_refs = 5;
+  repeated string sigma_refs = 6;
+}
+
+message Finding {
+  string id = 1;
+  string rule_id = 2;
+  string module_id = 3;
+  string title = 4;
+  string description = 5;
+  string severity = 6;
+  double score = 7;
+  string confidence = 8;
+  string file_path = 9;
+  uint32 line = 10;
+  string evidence_redacted = 11;
+  string fingerprint = 12;
+  Remediation remediation = 13;
+  DefenseMapping defense = 14;
+}
+
+message ScanRequest {
+  string target_path = 1;
+  string kb_path = 2;
+  string modules_path = 3;
+  string plugins_path = 4;
+  repeated string enabled_modules = 5;
+  bool dry_run = 6;
+  string rules_path = 7;
+  repeated string exclude_paths = 8;
+}
+
+message ScanResponse {
+  string protocol_version = 1;
+  string target_path = 2;
+  uint32 files_scanned = 3;
+  repeated Finding findings = 4;
+  repeated Component components = 5;
+  CoverageResponse coverage = 6;
+  uint32 inline_suppressed = 7;
+}
+
+message Component {
+  string name = 1;
+  string version = 2;
+  string ecosystem = 3;
+  string purl = 4;
+  string source_file = 5;
+}
+
+message SbomRequest {
+  string target_path = 1;
+  string kb_path = 2;
+}
+
+message SbomResponse {
+  string bom_format = 1;
+  string spec_version = 2;
+  repeated Component components = 3;
+  repeated Finding vulnerabilities = 4;
+}
+
+message CoverageRequest {
+  string target_path = 1;
+  string kb_path = 2;
+  string modules_path = 3;
+}
+
+message CoverageResponse {
+  double coverage_percent = 1;
+  uint32 covered_controls = 2;
+  uint32 total_controls = 3;
+  repeated string recommended_sigma_rules = 4;
+  repeated string recommended_mitigations = 5;
+  repeated string uncovered_domains = 6;
+}
+
+message PluginVerifyRequest {
+  string plugin_dir = 1;
+}
+
+message PluginVerifyResponse {
+  string id = 1;
+  string name = 2;
+  string version = 3;
+  string kind = 4;
+  string expected_sha256 = 5;
+  string actual_sha256 = 6;
+  bool digest_valid = 7;
+  bool sandbox_valid = 8;
+  repeated string exports = 9;
+  repeated string errors = 10;
+}
+
+message ModuleDescriptor {
+  string id = 1;
+  string name = 2;
+  string category = 3;
+  string phase = 4;
+  string risk = 5;
+  bool dry_run = 6;
+  string description = 7;
+  repeated string frameworks = 8;
+  repeated string cwe = 9;
+  repeated string mitigations = 10;
+  repeated string d3fend = 11;
+  repeated string sigma_rules = 12;
+}
+
+message KbSummaryResponse {
+  uint32 advisory_count = 1;
+  uint32 mitigation_count = 2;
+  uint32 d3fend_count = 3;
+  uint32 sigma_rule_count = 4;
+  repeated string ecosystems = 5;
+}
+
+service EngineService {
+  rpc Handshake(HandshakeRequest) returns (HandshakeResponse);
+  rpc Scan(ScanRequest) returns (ScanResponse);
+  rpc GenerateSbom(SbomRequest) returns (SbomResponse);
+  rpc AnalyzeCoverage(CoverageRequest) returns (CoverageResponse);
+  rpc VerifyPlugin(PluginVerifyRequest) returns (PluginVerifyResponse);
+  rpc ListModules(HandshakeRequest) returns (ScanResponse);
+  rpc KbSummary(HandshakeRequest) returns (KbSummaryResponse);
+}

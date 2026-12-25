@@ -1,0 +1,14 @@
+name: Sample Insecure Workflow
+on:
+  pull_request_target:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print PR title
+        run: echo "${{ github.event.pull_request.title }}"
+      - name: Fetch artifact
+        run: curl -k https://example.invalid/build.tgz

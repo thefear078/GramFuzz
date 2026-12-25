@@ -1,0 +1,15 @@
+id = "iac-terraform"
+name = "Terraform Cloud Posture Auditor"
+category = "cloud"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Audits Terraform configurations for public S3 ACLs, open 0.0.0.0/0 security groups, IMDSv1 (http_tokens = optional), unencrypted storage, and wildcard IAM policies."
+frameworks = ["CIS-AWS-1.16", "CIS-AWS-2.1.5", "CIS-AWS-5.2", "CIS-AWS-5.6"]
+cwe = ["CWE-269", "CWE-284", "CWE-311", "CWE-732", "CWE-918"]
+mitigations = ["M1022", "M1026", "M1030", "M1035", "M1041"]
+d3fend = ["D3-NI", "D3-ET", "D3-LAM"]
+sigma_rules = ["tf-sigma-cloud-004"]
+inputs = ["*.tf"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]

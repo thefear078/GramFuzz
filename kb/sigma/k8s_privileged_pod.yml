@@ -1,0 +1,26 @@
+title: Privileged Container or Dangerous Capability Configured in Kubernetes
+id: tf-sigma-k8s-002
+status: stable
+description: Detects admission audit events or manifests requesting privileged containers, hostPath volumes, docker.sock mounts, or wildcard RBAC.
+logsource:
+  category: kubernetes_audit
+  product: kubernetes
+detection:
+  selection:
+    verb:
+      - create
+      - update
+    objectRef.resource:
+      - pods
+      - deployments
+      - clusterroles
+    responseStatus.code: 201
+  filter_hardened:
+    requestObject.spec.securityContext.runAsNonRoot: true
+  condition: selection and not filter_hardened
+falsepositives:
+  - Approved node-level CNI or CSI system DaemonSets
+level: high
+tags:
+  - defense.container_hardening
+  - attack.mitigation.m1026

@@ -1,0 +1,15 @@
+id = "iac-kubernetes"
+name = "Kubernetes Pod Security & RBAC Auditor"
+category = "cloud-native"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Checks Kubernetes YAML manifests against Pod Security Standards (Baseline/Restricted) and CIS Kubernetes Benchmark including privileged pods, host namespaces, hostPath, capabilities, SA token automount, limits, and wildcard RBAC."
+frameworks = ["CIS-K8s-5.1", "CIS-K8s-5.2", "PSS-Restricted"]
+cwe = ["CWE-250", "CWE-269", "CWE-284", "CWE-770"]
+mitigations = ["M1026", "M1035"]
+d3fend = ["D3-SH", "D3-LAM"]
+sigma_rules = ["tf-sigma-k8s-002"]
+inputs = ["*.yaml", "*.yml"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]

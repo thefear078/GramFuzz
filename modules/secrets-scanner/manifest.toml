@@ -1,0 +1,15 @@
+id = "secrets-scanner"
+name = "Secret Hygiene & Redaction Scanner"
+category = "appsec"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Detects hardcoded cloud keys, GitHub PATs, bot tokens, PEM private keys, JWTs, and high-entropy credential assignments with mandatory redaction."
+frameworks = ["OWASP-A07", "CIS-AWS-1.16", "SLSA-L2"]
+cwe = ["CWE-798", "CWE-312", "CWE-321"]
+mitigations = ["M1027"]
+d3fend = ["D3-CH"]
+sigma_rules = ["tf-sigma-secrets-001", "tf-sigma-bot-token-006"]
+inputs = ["source_dir"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]

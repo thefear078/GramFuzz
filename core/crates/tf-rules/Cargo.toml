@@ -1,0 +1,15 @@
+[package]
+name = "tf-rules"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+tf-crypto = { path = "../tf-crypto" }
+tf-kb = { path = "../tf-kb" }
+tf-model = { path = "../tf-model" }
+tf-plugin = { path = "../tf-plugin" }
+
+[dev-dependencies]
+tf-protocol = { path = "../tf-protocol" }

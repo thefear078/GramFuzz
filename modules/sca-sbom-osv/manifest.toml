@@ -1,0 +1,15 @@
+id = "sca-sbom-osv"
+name = "SBOM & Offline OSV/GHSA Dependency Auditor"
+category = "supply-chain"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Parses Cargo.lock, go.mod, package-lock.json, and requirements.txt into CycloneDX 1.5 SBOM components and matches versions against curated offline OSV/GHSA/RUSTSEC advisories."
+frameworks = ["OWASP-A06", "SLSA-L2", "CycloneDX-1.5"]
+cwe = ["CWE-400", "CWE-502", "CWE-1104", "CWE-1321", "CWE-1333"]
+mitigations = ["M1013", "M1051"]
+d3fend = ["D3-SCA"]
+sigma_rules = []
+inputs = ["Cargo.lock", "go.mod", "package-lock.json", "requirements.txt"]
+outputs = ["sbom.cdx.json", "findings"]
+tests = ["unit", "e2e"]

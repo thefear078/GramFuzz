@@ -1,0 +1,15 @@
+id = "cicd-hardening"
+name = "CI/CD Supply-Chain Hardening Auditor"
+category = "supply-chain"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Audits GitHub Actions and GitLab CI workflows for unpinned action tags, missing or write-all permissions, pull_request_target risk, expression injection, and disabled TLS checks."
+frameworks = ["SLSA-L2", "SLSA-L3", "CIS-SupplyChain"]
+cwe = ["CWE-78", "CWE-94", "CWE-269", "CWE-295", "CWE-494"]
+mitigations = ["M1013", "M1026", "M1041", "M1051"]
+d3fend = ["D3-SCA", "D3-ET"]
+sigma_rules = ["tf-sigma-cicd-003"]
+inputs = [".github/workflows/*.yml", ".gitlab-ci.yml"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]

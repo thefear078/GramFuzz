@@ -1,54 +1,22 @@
 # Changelog
 
-All notable changes to GramFuzz are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project aims to
-adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to **GramFuzz** (maintained by [**thefear078**](https://github.com/thefear078)) are documented in this file.
+This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
-
-### Added
-- **Single-source-of-truth module catalog** (`internal/catalog`). Every module is
-  declared once; the `modules` command renders from it.
-- **Drift-guard tests** (`internal/catalog/catalog_test.go`): the build fails if
-  the catalog and `config.ModulesConfig` ever disagree, so the module list can no
-  longer silently rot.
-- **`findings` unit tests**: severity scoring, rating thresholds, and the
-  actionable-vs-manual summary contract.
-- **Developer docs**: [`CLAUDE.md`](CLAUDE.md) orientation file and
-  [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) design reference, so contributors
-  (human or AI) no longer reverse-engineer the design from code or git history.
+## [2.0.0] - 2026-12-25
 
 ### Changed
-- `modules` command now shows the engine pipeline with phase numbers and the
-  config toggle that gates each module, plus auxiliary components.
-- README architecture and module/CLI tables rewritten to match the actual
-  13-phase Go engine (previously described a different 4-module design).
-- `configs/gramfuzz.json.example` now lists every module toggle.
-- CI runs `go test -short` for hermetic builds (the live `t.me` integration test
-  no longer gates CI on network reachability).
-
-## [0.4.0]
+- Re-architected **GramFuzz** as an air-gap-ready, zero-external-dependency **Rust (`core/`) + Go 1.23 (`orchestrator/`)** defensive security posture, multi-language SAST, IaC/bot/web configuration hardening, CycloneDX 1.5 SBOM/SCA, opt-in passive compliance, and Blue-Team detection engineering platform under author **thefear078** ([github.com/thefear078/GramFuzz](https://github.com/thefear078/GramFuzz)).
 
 ### Added
-- Scoped bot reports driven by capability inference (`RECON-ASSESSMENT`).
-- CI now uploads Linux and Windows binary artifacts.
-
-### Fixed
-- PDF report rendering.
-
-## [0.3.0]
-
-### Added
-- Credential-free pentest engine (runs on a bot username alone).
-- PDF reports with embedded branding.
-- Attack wordlists embedded via `//go:embed`.
-
-## [0.1.0]
-
-### Added
-- Initial release: GramFuzz ethical DAST framework for Telegram bots.
-
-[Unreleased]: https://github.com/kiurakku/GramFuzz/compare/v0.4.0...HEAD
-[0.4.0]: https://github.com/kiurakku/GramFuzz/releases/tag/v0.4.0
-[0.3.0]: https://github.com/kiurakku/GramFuzz/releases/tag/v0.3.0
-[0.1.0]: https://github.com/kiurakku/GramFuzz/releases/tag/v0.1.0
+- **7-Crate Rust Core Workspace (`core/`, `gramfuzz-core`)**:
+  - `tf-crypto`: FIPS 180-4 SHA-256, RFC 2104 HMAC-SHA256, Shannon entropy, mandatory secret redaction (`redact_secret`), and hash-chain primitives.
+  - `tf-model`: Domain models + zero-dependency RFC 8259 JSON and TOML codecs.
+  - `tf-protocol`: Versioned Proto3 binary wire encoder/decoder matching `proto/v1/engine.proto` + JSON-RPC 2.0 framing.
+  - `tf-kb`: SemVer range matcher, **50 curated historical OSV/GHSA/RUSTSEC advisories**, 9 MITRE ATT&CK Mitigations, 6 MITRE D3FEND techniques, and 7 Sigma YAML detection rules.
+  - `tf-rules`: Dynamic `modules/*/manifest.toml` catalog + drift-guard test, 10 Rust static analyzers (`secrets-scanner`, `sast-code-patterns`, `bot-config-audit`, `iac-docker`, `iac-kubernetes`, `iac-terraform`, `cicd-hardening`, `web-config-audit`, `sca-sbom-osv`, `blue-detection-matrix`), custom declarative TOML rule packs (`--rules`), `.gramfuzzignore`, and transparent inline `gramfuzz:ignore` suppressions.
+  - `tf-plugin`: SHA-256 integrity verifier, **pure-Rust fuel-metered WebAssembly 1.0 virtual machine** (`wasm_vm.rs`, 500k instruction fuel, 4 MiB memory cap, 64-frame call stack cap), and isolated `env_clear()` JSON-RPC 2.0 subprocess plugin runner.
+- **Go 1.23 Orchestrator (`orchestrator/`, `gramfuzz`)**:
+  - CLI subcommands: `init`, `doctor`, `scan`, `sbom`, `compliance`, `coverage`, `modules`, `kb` (`kb search`), `sigma` (`list` / `export`), `report`, `plugin verify`, `baseline create`, `diff`, `audit-verify`, `serve`, `version`.
+  - Concurrent DAG task scheduler (`--dry-run`), `.gramfuzz.toml` loader, opt-in passive TLS/HTTP/cookie/DNS SPF/DMARC compliance auditor, CI policy gates, baseline suppression & deterministic scan diffing, tamper-evident SHA-256 hash-chained `audit.jsonl`, SARIF 2.1.0 (with `security-severity`), CycloneDX 1.5, interactive zero-CDN HTML, JSON, Markdown, ANSI TUI (`NO_COLOR`), and embedded REST API + Web Dashboard with live `POST /api/v1/rescan`.
+- **Verification & Packaging**: 39 Rust tests, 11/11 Go tested packages (up to 100% coverage), native Go fuzzing (`FuzzDecodeFindingProto`), 6-target Go cross-compilation (`linux/darwin/windows × amd64/arm64`), multi-stage `Dockerfile`, `docker-compose.yml`, `Makefile`, GitHub Actions CI, and full English documentation suite.

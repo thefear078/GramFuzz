@@ -1,0 +1,15 @@
+id = "sast-code-patterns"
+name = "Multi-Language Static Code Security Auditor"
+category = "appsec"
+phase = "audit"
+risk = "safe"
+dry_run = true
+description = "Audits Python, JavaScript/TypeScript, Go, and Rust source files for insecure deserialization, shell=True subprocesses, dynamic eval/exec, weak hashes, disabled TLS verification, SQL interpolation, DOM HTML sinks, and unsafe block reviews."
+frameworks = ["OWASP-A02", "OWASP-A03", "OWASP-A08", "Rust-Safety-Guidelines"]
+cwe = ["CWE-78", "CWE-79", "CWE-89", "CWE-94", "CWE-119", "CWE-295", "CWE-327", "CWE-502"]
+mitigations = ["M1013", "M1041"]
+d3fend = ["D3-ET", "D3-SH"]
+sigma_rules = ["tf-sigma-sast-007"]
+inputs = ["*.py", "*.js", "*.ts", "*.go", "*.rs"]
+outputs = ["findings"]
+tests = ["unit", "e2e"]
